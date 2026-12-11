@@ -342,25 +342,38 @@ return r.json();
 });
 }
 function loadEvents(){
-var attempts=3;
-var tryLoad=function(i){
-apiFetch('/api/events').then(function(data){
-events=data;
-localStorage.setItem('ev_cache',JSON.stringify(events));
-render();
-}).catch(function(){
-if(i<attempts-1){
-setTimeout(function(){ tryLoad(i+1); },3000);
-} else {
-var c=localStorage.getItem('ev_cache');
-events=c?JSON.parse(c):[];
-render();
-showToast('⚠️ Нет связи с сервером');
-}
-});
-};
-tryLoad(0);
-}
+    var attempts = 3;
+    var tryLoad = function(i){
+        apiFetch('/api/events').then(function(data){
+            // Проверяем, что пришли корректные данные (массив)
+            if (Array.isArray(data)) {
+                events = data;
+                // Обновляем кеш ТОЛЬКО если данные корректны
+                localStorage.setItem('ev_cache', JSON.stringify(events));
+                render();
+            } else {
+                throw new Error("Некорректный формат данных от сервера");
+            }
+        }).catch(function(e){
+            console.warn("Попытка загрузки " + (i+1) + " не удалась:", e);
+            if(i < attempts - 1){
+                // Ждем 3 секунды перед следующей попыткой (даем серверу время проснуться)
+                setTimeout(function(){ tryLoad(i+1); }, 3000);
+            } else {
+                // Если все попытки провалились, безопасно достаем старые данные из кеша
+                var c = localStorage.getItem('ev_cache');
+                events = c ? JSON.parse(c) : [];
+                render();
+                if (events.length > 0) {
+                    showToast('⚠️ Сервер просыпается, показаны сохраненные данные');
+                } else {
+                    showToast('⚠️ Нет связи с сервером');
+                }
+            }
+        });
+    };
+    tryLoad(0);
+}}
 function showScreen(id){
 document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
 document.getElementById(id).classList.add('active');
