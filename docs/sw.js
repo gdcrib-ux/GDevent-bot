@@ -1,8 +1,8 @@
-const CACHE_NAME = 'gdevents-v3';
+const CACHE_NAME = 'gdevents-v4';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/manifest.json'
+  './',
+  './index.html',
+  './manifest.json'
 ];
 
 self.addEventListener('install', function(event) {
