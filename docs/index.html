@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GDEvents</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#059669">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -26,26 +26,44 @@ select option{background:var(--surface)}
 textarea{resize:none;min-height:70px}
 .screen{display:none;flex-direction:column;min-height:100vh}
 .screen.active{display:flex}
+
+/* SETUP */
 #setup{align-items:center;justify-content:center;padding:32px 24px}
-.setup-card{background:var(--surface);border-radius:var(--radius);padding:28px 24px;width:100%;max-width:400px}
+.setup-card{background:var(--surface);border-radius:var(--radius);padding:28px 24px;width:100%;max-width:400px;box-shadow:0 2px 8px rgba(6,78,59,.06)}
 .setup-card h1{font-size:20px;font-weight:600;margin-bottom:6px}
 .setup-card p{color:var(--text2);font-size:14px;margin-bottom:24px;line-height:1.5}
 .field{margin-bottom:16px}
 .field label{display:block;font-size:12px;color:var(--text2);font-weight:500;margin-bottom:6px;letter-spacing:.03em;text-transform:uppercase}
-.btn-primary{width:100%;padding:12px;background:var(--blue);color:#fff;border-radius:8px;font-size:15px;font-weight:500;margin-top:8px}
+.btn-primary{width:100%;padding:12px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border-radius:8px;font-size:15px;font-weight:500;margin-top:8px;box-shadow:0 2px 8px rgba(5,150,105,.2)}
 .help-text{font-size:12px;color:var(--text3);margin-top:20px;line-height:1.6;text-align:center}
-#app{flex-direction:column;padding-bottom:calc(60px + var(--safe))}
-.topbar{background:linear-gradient(135deg,#059669 0%,#10b981 100%);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:none;flex-shrink:0;box-shadow:0 2px 8px rgba(5,150,105,.15)}
-.topbar-title{font-size:17px;font-weight:600;color:#ffffff}.
+
+/* APP */
+#app{flex-direction:column;padding-bottom:calc(70px + var(--safe))}
+.topbar{background:linear-gradient(135deg,#059669 0%,#10b981 100%);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;box-shadow:0 2px 8px rgba(5,150,105,.15)}
+.topbar-title{font-size:17px;font-weight:600;color:#ffffff}
+
+/* BOTTOM NAV */
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;width:100%;background:#ffffff;border-top:1px solid #d1fae5;display:flex;flex-direction:row;align-items:stretch;justify-content:space-around;padding:6px 0 calc(6px + var(--safe));z-index:200;box-shadow:0 -2px 12px rgba(5,150,105,.08)}
 .nav-item{flex:1 1 0%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;color:var(--text3);font-size:10px;font-weight:500}
 .nav-item.active{color:var(--blue)}
 .nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.nav-add{color:#fff !important;flex:0 0 auto !important;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#059669,#10b981);margin-top:-18px;box-shadow:0 4px 16px rgba(16,185,129,.45);display:flex;align-items:center;justify-content:center;padding:0}.pane.active{display:flex}
+.nav-add{color:#fff !important;flex:0 0 auto !important;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#059669,#10b981);margin-top:-18px;box-shadow:0 4px 16px rgba(16,185,129,.45);display:flex;align-items:center;justify-content:center;padding:0}
+
+/* PANES */
+.pane{display:none;flex-direction:column;flex:1}
+.pane.active{display:flex}
+
+/* PULL TO REFRESH */
+.ptr-indicator{position:absolute;top:-50px;left:0;right:0;display:flex;justify-content:center;align-items:center;height:50px;transition:transform .2s;pointer-events:none;z-index:50}
+.ptr-spinner{width:28px;height:28px;border:3px solid var(--surface2);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;opacity:0;transition:opacity .2s}
+.ptr-indicator.active .ptr-spinner{opacity:1}
+.ptr-indicator.pulling .ptr-spinner{opacity:.5;animation:none}
+
+/* TODAY */
 .today-header{padding:16px 16px 8px;flex-shrink:0}
 .today-date{font-size:13px;color:var(--text2);margin-bottom:4px}
 .today-title{font-size:22px;font-weight:700}
-.today-events{flex:1;overflow-y:auto;padding:0 0 8px}
+.today-events{flex:1;overflow-y:auto;padding:0 0 8px;position:relative}
 .today-empty{padding:50px 20px;text-align:center;color:var(--text3)}
 .today-empty-icon{font-size:48px;margin-bottom:12px}
 .today-ev{margin:8px 16px;background:var(--surface);border-radius:14px;overflow:hidden;display:flex;box-shadow:0 2px 8px rgba(6,78,59,.06)}
@@ -57,8 +75,10 @@ textarea{resize:none;min-height:70px}
 .today-ev-actions{display:flex;flex-direction:column;justify-content:center;padding:8px 8px 8px 0;gap:6px}
 .today-ev-btn{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--surface2);font-size:14px}
 .tomorrow-section{padding:12px 16px 6px;font-size:13px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.05em}
+
+/* LIST */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 16px;flex-shrink:0}
-.stat{background:var(--surface);border-radius:10px;padding:8px 10px;text-align:center}
+.stat{background:var(--surface);border-radius:10px;padding:8px 10px;text-align:center;box-shadow:0 1px 4px rgba(6,78,59,.05)}
 .stat-val{font-size:20px;font-weight:600;line-height:1}
 .stat-lbl{font-size:10px;color:var(--text2);margin-top:3px}
 .filters{padding:0 16px 10px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex-shrink:0}
@@ -77,6 +97,8 @@ textarea{resize:none;min-height:70px}
 .ev-btn{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--surface2);font-size:13px}
 .empty{padding:50px 20px;text-align:center;color:var(--text3)}
 .empty-icon{font-size:36px;margin-bottom:10px}
+
+/* CALENDAR */
 .cal-wrapper{flex:1;overflow-y:auto}
 .cal-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
 .cal-title{font-size:16px;font-weight:600}
@@ -88,20 +110,24 @@ textarea{resize:none;min-height:70px}
 .cal-wd{text-align:center;font-size:11px;color:var(--text3);font-weight:500;padding:4px 0}
 .cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .cal-day{min-height:52px;border-radius:8px;padding:4px;cursor:pointer;position:relative}
-.cal-day.today{background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.4)}
+.cal-day.today{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4)}
 .cal-day.other-month{opacity:.3}
 .cal-day.has-events{background:var(--surface)}
 .cal-day-num{font-size:12px;font-weight:500;color:var(--text2);line-height:1;margin-bottom:3px}
 .cal-day.today .cal-day-num{color:var(--blue);font-weight:700}
 .cal-dots{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
 .cal-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* SETTINGS PANE */
 .settings-body{padding:16px;overflow-y:auto;flex:1}
-.settings-section{background:var(--surface);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+.settings-section{background:var(--surface);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;box-shadow:0 1px 4px rgba(6,78,59,.05)}
 .settings-row{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:5px}
 .settings-row:last-child{border-bottom:none}
 .settings-row label{font-size:11px;color:var(--text2);font-weight:500;text-transform:uppercase;letter-spacing:.03em}
 .settings-row input{background:transparent;border:none;border-bottom:1px solid var(--border);border-radius:0;padding:4px 0;font-size:14px}
 .btn-danger{width:100%;padding:12px;background:rgba(239,68,68,.15);color:var(--red);border-radius:8px;font-size:15px;font-weight:500;border:1px solid rgba(239,68,68,.3)}
+
+/* OVERLAYS */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;display:none;align-items:flex-end}
 .overlay.open{display:flex}
 .sheet{background:var(--surface);border-radius:16px 16px 0 0;width:100%;max-height:85vh;overflow-y:auto;padding:18px 18px calc(18px + 80px + var(--safe));-webkit-overflow-scrolling:touch}
@@ -110,26 +136,29 @@ textarea{resize:none;min-height:70px}
 .form-row label{display:block;font-size:11px;color:var(--text2);font-weight:500;margin-bottom:5px;text-transform:uppercase;letter-spacing:.03em}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .form-btns{display:flex;gap:10px;margin-top:18px}
-.btn-save{flex:1;padding:12px;background:var(--blue);color:#fff;border-radius:8px;font-size:15px;font-weight:500}
+.btn-save{flex:1;padding:12px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border-radius:8px;font-size:15px;font-weight:500}
 .btn-cancel{padding:12px 18px;background:var(--surface2);border-radius:8px;font-size:15px;color:var(--text2)}
 .bottom-sheet{background:var(--surface);border-radius:16px 16px 0 0;width:100%;max-height:75vh;overflow-y:auto;padding:16px 16px calc(16px + var(--safe))}
 .sheet-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
 .sheet-row:last-child{border-bottom:none}
 .sheet-row-label{font-size:13px;color:var(--text2);flex-shrink:0;width:110px}
 .sheet-row-val{font-size:13px;color:var(--text);flex:1}
-.toast{position:fixed;bottom:calc(70px + var(--safe));left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface2);color:var(--text);padding:10px 20px;border-radius:20px;font-size:13px;z-index:300;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap}
+
+.toast{position:fixed;bottom:calc(80px + var(--safe));left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface);color:var(--text);padding:10px 20px;border-radius:20px;font-size:13px;z-index:400;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--surface2);border-top-color:var(--blue);border-radius:50%;animation:spin .6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
+
+<!-- SETUP -->
 <div class="screen active" id="setup">
 <div class="setup-card">
 <h1>📅 GDEvents</h1>
 <p>Подключи приложение к серверу</p>
 <div class="field"><label>URL сервера</label>
-<input type="url" id="setup-url" placeholder="https://ваш-сервер.onrender.com" autocorrect="off" spellcheck="false">
+<input type="url" id="setup-url" placeholder="https://твой-сервер.onrender.com" autocorrect="off" spellcheck="false">
 </div>
 <div class="field"><label>API ключ</label>
 <input type="text" id="setup-key" placeholder="Ключ из переменных" autocomplete="off">
@@ -138,22 +167,31 @@ textarea{resize:none;min-height:70px}
 <div class="help-text">URL берётся из настроек хостинга</div>
 </div>
 </div>
+
+<!-- APP -->
 <div class="screen" id="app">
 <div class="topbar">
 <div class="topbar-title" id="topbar-title">📅 Сегодня</div>
 </div>
+
+<!-- TODAY PANE -->
 <div class="pane active" id="pane-today">
+<div class="ptr-indicator" id="ptr-indicator"><div class="ptr-spinner"></div></div>
 <div class="today-header">
 <div class="today-date" id="today-date"></div>
 <div class="today-title" id="today-title"></div>
 </div>
 <div class="today-events" id="today-events"></div>
 </div>
+
+<!-- LIST PANE -->
 <div class="pane" id="pane-list">
 <div class="stats" id="stats"></div>
 <div class="filters" id="filters"></div>
 <div class="events" id="events-list"></div>
 </div>
+
+<!-- CAL PANE -->
 <div class="pane" id="pane-cal">
 <div class="cal-header">
 <button class="cal-nav" id="cal-prev">‹</button>
@@ -171,6 +209,8 @@ textarea{resize:none;min-height:70px}
 </div>
 </div>
 </div>
+
+<!-- SETTINGS PANE -->
 <div class="pane" id="pane-settings">
 <div class="settings-body">
 <div class="settings-section">
@@ -182,6 +222,8 @@ textarea{resize:none;min-height:70px}
 <button class="btn-danger" id="settings-reset">Сбросить настройки</button>
 </div>
 </div>
+
+<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
 <button class="nav-item active" id="nav-today">
 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -204,6 +246,8 @@ textarea{resize:none;min-height:70px}
 </button>
 </nav>
 </div>
+
+<!-- FORM OVERLAY -->
 <div class="overlay" id="form-overlay">
 <div class="sheet">
 <div class="sheet-handle"></div>
@@ -240,6 +284,8 @@ textarea{resize:none;min-height:70px}
 </div>
 </div>
 </div>
+
+<!-- DAY OVERLAY -->
 <div class="overlay" id="day-overlay">
 <div class="bottom-sheet">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -247,9 +293,11 @@ textarea{resize:none;min-height:70px}
 <button id="day-close" style="width:32px;height:32px;border-radius:50%;background:var(--surface2);font-size:18px">×</button>
 </div>
 <div id="day-events"></div>
-<button id="day-add-btn" style="margin-top:14px;width:100%;padding:11px;background:var(--blue);color:#fff;border-radius:8px;font-size:14px;font-weight:500">+ Добавить событие</button>
+<button id="day-add-btn" style="margin-top:14px;width:100%;padding:11px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border-radius:8px;font-size:14px;font-weight:500">+ Добавить событие</button>
 </div>
 </div>
+
+<!-- DETAIL OVERLAY -->
 <div class="overlay" id="detail-overlay">
 <div class="bottom-sheet">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
@@ -263,7 +311,9 @@ textarea{resize:none;min-height:70px}
 </div>
 </div>
 </div>
+
 <div class="toast" id="toast"></div>
+
 <script>
 (function(){
 var events = [];
@@ -280,6 +330,7 @@ var REC_TEXT = {none:'Не повторяется',weekly:'🔁 Еженедел
 var WEEKDAYS = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
 var MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 var activePane = 'today';
+
 function cfg(k){ return localStorage.getItem(k)||''; }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2); }
 function localDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
@@ -288,42 +339,59 @@ function fmtDate(d){ return new Date(d+'T00:00:00').toLocaleDateString('ru-RU',{
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function showToast(msg){ var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show');},2000); }
 function apiUrl(path){ return cfg('apiUrl').replace(/\/$/,'')+path; }
+
 function apiFetch(path,method,body){
 var opts={method:method||'GET',headers:{'Content-Type':'application/json','X-API-Key':cfg('apiKey')}};
 if(body) opts.body=JSON.stringify(body);
 return fetch(apiUrl(path),opts).then(function(r){
 if(!r.ok) throw new Error(r.status);
-var contentType = r.headers.get('content-type');
-if(contentType && contentType.indexOf('application/json') === -1){
-throw new Error('Server returned non-JSON response');
-}
+var ct=r.headers.get('content-type');
+if(ct && ct.indexOf('application/json')===-1) throw new Error('Non-JSON response');
 return r.json();
 });
-}function loadEvents(){
+}
+
+function loadEvents(){
+return new Promise(function(resolve){
 var attempts=3;
 var tryLoad=function(i){
 apiFetch('/api/events').then(function(data){
+if(Array.isArray(data)){
 events=data;
 localStorage.setItem('ev_cache',JSON.stringify(events));
 render();
-}).catch(function(){
+resolve();
+} else {
+throw new Error('Некорректный формат');
+}
+}).catch(function(e){
+console.warn('Попытка '+(i+1)+' не удалась:',e);
 if(i<attempts-1){
 setTimeout(function(){ tryLoad(i+1); },3000);
 } else {
 var c=localStorage.getItem('ev_cache');
 events=c?JSON.parse(c):[];
 render();
+if(events.length>0){
+showToast('⚠️ Сервер просыпается, показаны сохранённые данные');
+} else {
 showToast('⚠️ Нет связи с сервером');
+}
+resolve();
 }
 });
 };
 tryLoad(0);
+});
 }
+
 function showScreen(id){
 document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
 document.getElementById(id).classList.add('active');
 }
+
 function showApp(){ showScreen('app'); render(); }
+
 function switchPane(name){
 activePane=name;
 document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('active');});
@@ -341,11 +409,15 @@ document.getElementById('cfg-key').value=cfg('apiKey');
 document.getElementById('cfg-time').value=cfg('defTime')||'09:00';
 }
 }
+
+// NAV
 document.getElementById('nav-today').addEventListener('click',function(){ switchPane('today'); });
 document.getElementById('nav-list').addEventListener('click',function(){ switchPane('list'); });
 document.getElementById('nav-add').addEventListener('click',function(){ openForm(null); });
 document.getElementById('nav-cal').addEventListener('click',function(){ switchPane('cal'); });
 document.getElementById('nav-settings').addEventListener('click',function(){ switchPane('settings'); });
+
+// SETUP
 document.getElementById('connect-btn').addEventListener('click',function(){
 var url=document.getElementById('setup-url').value.trim();
 var key=document.getElementById('setup-key').value.trim();
@@ -356,6 +428,8 @@ localStorage.setItem('defTime','09:00');
 showApp();
 loadEvents();
 });
+
+// SETTINGS
 document.getElementById('settings-save').addEventListener('click',function(){
 localStorage.setItem('apiUrl',document.getElementById('cfg-url').value.trim());
 localStorage.setItem('apiKey',document.getElementById('cfg-key').value.trim());
@@ -367,7 +441,11 @@ loadEvents();
 document.getElementById('settings-reset').addEventListener('click',function(){
 if(confirm('Сбросить все настройки?')){localStorage.clear();location.reload();}
 });
+
+// RENDER
 function render(){ renderToday();renderStats();renderFilters();renderEvents();if(activePane==='cal') renderCal(); }
+
+// TODAY
 function renderToday(){
 var now=new Date();
 var todayStr=localDate(now);
@@ -435,6 +513,7 @@ el.appendChild(div);
 });
 }
 }
+
 function renderStats(){
 var today=new Date();today.setHours(0,0,0,0);
 var ts=localDate(today);
@@ -449,6 +528,7 @@ document.getElementById('stats').innerHTML=
 '<div class="stat"><div class="stat-val">'+ac+'</div><div class="stat-lbl">Активных</div></div>'+
 '<div class="stat"><div class="stat-val" style="color:'+(hi>0?'#ef4444':'inherit')+'">'+hi+'</div><div class="stat-lbl">Срочных</div></div>';
 }
+
 function renderFilters(){
 var h=['Все'].concat(CATS).map(function(c){
 return '<div class="chip'+(filterCat===c?' active':'')+'" data-cat="'+c+'">'+c+'</div>';
@@ -465,13 +545,15 @@ document.getElementById('filters').querySelectorAll('[data-pri]').forEach(functi
 el.addEventListener('click',function(){ filterPri=this.dataset.pri; renderFilters();renderEvents(); });
 });
 }
+
 function dayBadge(days){
 if(days<0) return '<span class="badge" style="background:rgba(100,116,139,.2);color:#64748b">Прошло</span>';
 if(days===0) return '<span class="badge" style="background:rgba(239,68,68,.2);color:#ef4444">Сегодня</span>';
 if(days===1) return '<span class="badge" style="background:rgba(245,158,11,.2);color:#f59e0b">Завтра</span>';
-if(days<=7) return '<span class="badge" style="background:rgba(59,130,246,.15);color:#3b82f6">'+days+' дн.</span>';
+if(days<=7) return '<span class="badge" style="background:rgba(16,185,129,.15);color:#059669">'+days+' дн.</span>';
 return '<span class="badge" style="background:var(--surface2);color:var(--text3)">'+days+' дн.</span>';
 }
+
 function renderEvents(){
 var filtered=events
 .filter(function(e){return filterCat==='Все'||e.category===filterCat;})
@@ -493,7 +575,7 @@ var days=daysUntil(ev.date);
 var div=document.createElement('div');
 div.className='ev-item';
 div.style.opacity=days<0?.45:1;
-var rec=(ev.recurrence&&ev.recurrence!=='none')?' <span style="color:#3b82f6;font-size:11px">🔁</span>':'';
+var rec=(ev.recurrence&&ev.recurrence!=='none')?' <span style="color:#059669;font-size:11px">🔁</span>':'';
 var con=ev.contact?' <span style="color:var(--text3);font-weight:400">· '+esc(ev.contact)+'</span>':'';
 div.innerHTML=
 '<div class="ev-stripe" style="background:'+(PRI_CLR[ev.priority]||'#64748b')+'"></div>'+
@@ -513,6 +595,8 @@ div.querySelector('.del-btn').addEventListener('click',function(e){ e.stopPropag
 el.appendChild(div);
 });
 }
+
+// FORM
 function openForm(ev){
 var defTime=cfg('defTime')||'09:00';
 document.getElementById('form-title').textContent=ev?'Редактировать событие':'Новое событие';
@@ -529,9 +613,11 @@ document.getElementById('f-recurrence').value=ev?(ev.recurrence||'none'):'none';
 document.getElementById('f-reminder').value=ev?(ev.reminder_time||defTime):defTime;
 document.getElementById('form-overlay').classList.add('open');
 }
+
 function closeForm(){ document.getElementById('form-overlay').classList.remove('open'); }
 document.getElementById('form-close').addEventListener('click',closeForm);
 document.getElementById('form-cancel').addEventListener('click',closeForm);
+
 document.getElementById('form-save').addEventListener('click',function(){
 var id=document.getElementById('f-id').value;
 var title=document.getElementById('f-title').value.trim();
@@ -554,6 +640,8 @@ p.then(function(){ closeForm();return loadEvents(); })
 .catch(function(){ showToast('❌ Ошибка сохранения'); })
 .finally(function(){ btn.textContent=existing?'Сохранить':'Добавить';btn.disabled=false; });
 });
+
+// DELETE
 function deleteEvent(id){
 if(!confirm('Удалить событие?')) return;
 apiFetch('/api/events/'+id,'DELETE').then(function(){
@@ -561,6 +649,8 @@ return loadEvents();
 }).then(function(){ showToast('🗑️ Удалено'); })
 .catch(function(){ showToast('❌ Ошибка'); });
 }
+
+// DETAIL
 function openDetail(ev){
 detailEv=ev;
 document.getElementById('detail-title').textContent=(CAT_EMOJI[ev.category]||'📌')+' '+ev.title;
@@ -588,8 +678,11 @@ document.getElementById('detail-del').addEventListener('click',function(){
 document.getElementById('detail-overlay').classList.remove('open');
 deleteEvent(detailEv.id);
 });
+
+// CALENDAR
 document.getElementById('cal-prev').addEventListener('click',function(){ calMonth--;if(calMonth<0){calMonth=11;calYear--;} renderCal(); });
 document.getElementById('cal-next').addEventListener('click',function(){ calMonth++;if(calMonth>11){calMonth=0;calYear++;} renderCal(); });
+
 function matchesRec(evDate,rec,d){
 var ed=new Date(evDate+'T00:00:00');
 if(rec==='weekly') return ed.getDay()===d.getDay();
@@ -597,6 +690,7 @@ if(rec==='monthly') return ed.getDate()===d.getDate();
 if(rec==='yearly') return ed.getMonth()===d.getMonth()&&ed.getDate()===d.getDate();
 return false;
 }
+
 function getEventsForDate(d){
 var ds=localDate(d);
 var result=[];
@@ -611,6 +705,7 @@ if(d>=start&&matchesRec(ev.date,ev.recurrence,d)) result.push(ev);
 });
 return result;
 }
+
 function renderCalCatFilter(){
 var el=document.getElementById('cal-cat-filter');
 el.innerHTML='';
@@ -622,6 +717,7 @@ div.addEventListener('click',function(){ calCat=c; renderCalCatFilter(); renderC
 el.appendChild(div);
 });
 }
+
 function renderCal(){
 renderCalCatFilter();
 document.getElementById('cal-title').textContent=MONTHS[calMonth]+' '+calYear;
@@ -663,6 +759,8 @@ d.innerHTML='<div class="cal-day-num">'+j+'</div>';
 el.appendChild(d);
 }
 }
+
+// DAY SHEET
 function openDaySheet(ds,evs){
 selectedDay=ds;
 var d=new Date(ds+'T00:00:00');
@@ -691,6 +789,7 @@ el.appendChild(div);
 }
 document.getElementById('day-overlay').classList.add('open');
 }
+
 document.getElementById('day-close').addEventListener('click',function(){
 document.getElementById('day-overlay').classList.remove('open');
 });
@@ -699,6 +798,60 @@ document.getElementById('day-overlay').classList.remove('open');
 openForm(null);
 if(selectedDay) setTimeout(function(){document.getElementById('f-date').value=selectedDay;},50);
 });
+
+// PULL TO REFRESH
+(function(){
+var pane=document.getElementById('pane-today');
+var indicator=document.getElementById('ptr-indicator');
+var startY=0, currentY=0, pulling=false, threshold=60;
+
+pane.addEventListener('touchstart',function(e){
+if(pane.scrollTop===0){
+startY=e.touches[0].clientY;
+pulling=true;
+indicator.classList.remove('active');
+}
+},{passive:true});
+
+pane.addEventListener('touchmove',function(e){
+if(!pulling) return;
+currentY=e.touches[0].clientY;
+var diff=currentY-startY;
+if(diff>0 && pane.scrollTop===0){
+var pull=Math.min(diff,120);
+indicator.style.transform='translateY('+pull+'px)';
+if(pull>threshold){
+indicator.classList.add('pulling');
+} else {
+indicator.classList.remove('pulling');
+}
+}
+},{passive:true});
+
+pane.addEventListener('touchend',function(){
+if(!pulling) return;
+pulling=false;
+var diff=currentY-startY;
+if(diff>threshold){
+indicator.classList.add('active');
+indicator.classList.remove('pulling');
+indicator.style.transform='translateY(60px)';
+loadEvents().then(function(){
+setTimeout(function(){
+indicator.classList.remove('active');
+indicator.style.transform='translateY(0)';
+showToast('✅ Обновлено');
+},500);
+});
+} else {
+indicator.classList.remove('pulling');
+indicator.style.transform='translateY(0)';
+}
+startY=0;currentY=0;
+});
+})();
+
+// INIT
 var now=new Date();
 calYear=now.getFullYear();calMonth=now.getMonth();
 if(cfg('apiUrl')&&cfg('apiKey')){ showApp(); loadEvents(); }
