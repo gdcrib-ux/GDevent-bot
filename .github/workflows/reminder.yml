@@ -1,8 +1,10 @@
-name: Reminder Test
+name: Reminder
 
 on:
+  schedule:
+    - cron: '0 6 * * *'   # 09:00 МСК
+    - cron: '0 18 * * *'   # 21:00 МСК
   workflow_dispatch:
-
 jobs:
   remind:
     runs-on: ubuntu-latest
